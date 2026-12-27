@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">DeynBook</string>
+    <string name="customers_title">Customers</string>
+    <string name="search_customers">Search by name or phone</string>
+    <string name="add_customer">Add customer</string>
+    <string name="name_label">Name</string>
+    <string name="phone_label">Phone (optional)</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="error_name_required">Enter a name</string>
+    <string name="error_phone_invalid">Enter 7 to 15 digits</string>
+    <string name="no_customers">No customers yet. Add your first one.</string>
+    <string name="no_results">No customer matches your search.</string>
+    <string name="owes">Owes</string>
+    <string name="in_credit">In credit</string>
+    <string name="settled">Settled</string>
+</resources>

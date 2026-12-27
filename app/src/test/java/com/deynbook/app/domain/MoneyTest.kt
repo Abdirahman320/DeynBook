@@ -1,0 +1,31 @@
+package com.deynbook.app.domain
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class MoneyTest {
+
+    @Test
+    fun `reads whole and decimal amounts`() {
+        assertEquals(1200L, Money.parseToCents("12"))
+        assertEquals(1250L, Money.parseToCents("12.5"))
+        assertEquals(1205L, Money.parseToCents(" 12.05 "))
+        assertEquals(1L, Money.parseToCents("0.01"))
+    }
+
+    @Test
+    fun `rejects amounts that are not valid`() {
+        listOf("", "0", "0.00", "-5", "abc", "1.234", "1,000", "12.", ".5", "1234567890")
+            .forEach { assertNull("Should reject '$it'", Money.parseToCents(it)) }
+    }
+
+    @Test
+    fun `shows cents as dollars`() {
+        assertEquals("$0.00", Money.format(0))
+        assertEquals("$0.05", Money.format(5))
+        assertEquals("$1,250.50", Money.format(125_050))
+        assertEquals("$1,000,000.00", Money.format(100_000_000))
+        assertEquals("-$12.50", Money.format(-1_250))
+    }
+}

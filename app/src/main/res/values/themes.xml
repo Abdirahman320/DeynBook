@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.DeynBook" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
