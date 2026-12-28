@@ -14,7 +14,8 @@ class MainActivity : ComponentActivity() {
         // setContent replaces setContentView(R.layout...). There are no XML layouts in this app.
         setContent {
             DeynBookTheme {
-                CustomersScreen()
+                // The tabs and the customer ledger arrive with the navigation shell.
+                CustomersScreen(bottomBar = {}, onOpenCustomer = {})
             }
         }
     }

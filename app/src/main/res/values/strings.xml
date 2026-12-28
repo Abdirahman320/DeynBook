@@ -34,4 +34,8 @@
     <string name="people_count">%1$d people</string>
     <string name="record_cash_sale">Record cash sale</string>
     <string name="voided">void</string>
+    <string name="sort_by_name">Name</string>
+    <string name="sort_by_highest_debt">Highest debt</string>
+    <string name="sort_by_oldest_debt">Oldest debt</string>
+    <string name="overdue_mark">overdue</string>
 </resources>
