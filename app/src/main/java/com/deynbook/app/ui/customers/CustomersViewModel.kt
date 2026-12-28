@@ -6,8 +6,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.deynbook.app.DeynBookApp
-import com.deynbook.app.data.CustomerRepository
-import com.deynbook.app.data.CustomerWithBalance
+import com.deynbook.app.data.CustomerStanding
+import com.deynbook.app.data.LedgerRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,15 +18,15 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** Holds the state of the customers screen. It survives screen rotation. */
-class CustomersViewModel(private val repository: CustomerRepository) : ViewModel() {
+class CustomersViewModel(private val repository: LedgerRepository) : ViewModel() {
 
     private val _search = MutableStateFlow("")
     val search: StateFlow<String> = _search.asStateFlow()
 
     /** null means "still loading", which is different from an empty list. */
     @OptIn(ExperimentalCoroutinesApi::class)
-    val customers: StateFlow<List<CustomerWithBalance>?> = _search
-        .flatMapLatest { text -> repository.observeCustomers(text) }
+    val customers: StateFlow<List<CustomerStanding>?> = _search
+        .flatMapLatest { text -> repository.observeStandings(text) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun onSearchChange(text: String) {
@@ -43,7 +43,7 @@ class CustomersViewModel(private val repository: CustomerRepository) : ViewModel
         val Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as DeynBookApp
-                CustomersViewModel(app.customerRepository)
+                CustomersViewModel(app.ledgerRepository)
             }
         }
     }

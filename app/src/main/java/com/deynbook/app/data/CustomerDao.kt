@@ -12,24 +12,23 @@ interface CustomerDao {
     suspend fun insert(customer: Customer)
 
     /**
-     * The balance is worked out from the entries (debts minus payments) and never stored,
-     * so it always agrees with the history.
+     * Searching is the only thing left in SQL. Balances are worked out in the domain,
+     * so there is one answer to "what is owed" and not two.
      *
-     * It returns a Flow: Room runs the query again when either table changes.
+     * It returns a Flow: Room runs the query again when the table changes.
      */
     @Query(
         """
-        SELECT c.id, c.name, c.phone,
-               COALESCE(SUM(CASE e.type
-                   WHEN 'DEBT' THEN e.amountCents
-                   WHEN 'PAYMENT' THEN -e.amountCents
-                   ELSE 0 END), 0) AS balanceCents
-        FROM customers c
-        LEFT JOIN entries e ON e.customerId = c.id
-        WHERE instr(lower(c.name), lower(:search)) > 0 OR instr(c.phone, :search) > 0
-        GROUP BY c.id
-        ORDER BY c.name COLLATE NOCASE
+        SELECT * FROM customers
+        WHERE instr(lower(name), lower(:search)) > 0 OR instr(phone, :search) > 0
+        ORDER BY name COLLATE NOCASE
         """
     )
-    fun observeWithBalance(search: String): Flow<List<CustomerWithBalance>>
+    fun observeMatching(search: String): Flow<List<Customer>>
+
+    @Query("SELECT * FROM customers WHERE id = :id")
+    fun observeById(id: String): Flow<Customer?>
+
+    @Query("UPDATE customers SET creditLimitCents = :limitCents WHERE id = :id")
+    suspend fun setCreditLimit(id: String, limitCents: Long)
 }

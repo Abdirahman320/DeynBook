@@ -5,6 +5,7 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.deynbook.app.domain.EntryType
+import com.deynbook.app.domain.LedgerEntry
 
 /**
  * One line in the book: a cash sale, a debt or a payment.
@@ -31,5 +32,12 @@ data class Entry(
     val amountCents: Long,
     val note: String,
     val createdAt: Long,
+    /** When a debt is expected back. Only a debt carries one. */
+    val dueAt: Long? = null,
+    /** When the line was cancelled. A voided line stays visible but counts for nothing. */
+    val voidedAt: Long? = null,
     val synced: Boolean = false,
-)
+) {
+    /** The same line as the money rules see it, with no Room types attached. */
+    fun toLedgerEntry() = LedgerEntry(id, type, amountCents, createdAt, dueAt, voidedAt)
+}

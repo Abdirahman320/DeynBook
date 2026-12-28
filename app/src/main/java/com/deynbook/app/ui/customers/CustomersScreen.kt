@@ -32,7 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.deynbook.app.R
-import com.deynbook.app.data.CustomerWithBalance
+import com.deynbook.app.data.Customer
+import com.deynbook.app.data.CustomerStanding
 import com.deynbook.app.domain.Money
 import com.deynbook.app.ui.theme.DeynBookTheme
 
@@ -60,7 +61,7 @@ fun CustomersScreen(
 @Composable
 fun CustomersContent(
     search: String,
-    customers: List<CustomerWithBalance>?,
+    customers: List<CustomerStanding>?,
     onSearchChange: (String) -> Unit,
     onAddCustomer: (name: String, phone: String) -> Unit,
 ) {
@@ -113,13 +114,13 @@ fun CustomersContent(
 }
 
 @Composable
-private fun CustomerList(customers: List<CustomerWithBalance>) {
+private fun CustomerList(customers: List<CustomerStanding>) {
     // LazyColumn is Compose's RecyclerView: it only draws the rows that are on screen.
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 88.dp), // room for the button
     ) {
-        items(customers, key = { it.id }) { customer ->
+        items(customers, key = { it.customer.id }) { customer ->
             CustomerRow(customer)
             HorizontalDivider()
         }
@@ -127,7 +128,7 @@ private fun CustomerList(customers: List<CustomerWithBalance>) {
 }
 
 @Composable
-private fun CustomerRow(customer: CustomerWithBalance) {
+private fun CustomerRow(customer: CustomerStanding) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -137,14 +138,14 @@ private fun CustomerRow(customer: CustomerWithBalance) {
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = customer.name,
+                text = customer.customer.name,
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (customer.phone.isNotEmpty()) {
+            if (customer.customer.phone.isNotEmpty()) {
                 Text(
-                    text = customer.phone,
+                    text = customer.customer.phone,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -197,8 +198,8 @@ private fun CustomersPreview() {
         CustomersContent(
             search = "",
             customers = listOf(
-                CustomerWithBalance("1", "Customer One", "610000001", 1250),
-                CustomerWithBalance("2", "Customer Two", "", 0),
+                CustomerStanding(Customer("1", "Customer One", "610000001", 0), 1_250, 1, 0),
+                CustomerStanding(Customer("2", "Customer Two", "", 0), 0, null, 0),
             ),
             onSearchChange = {},
             onAddCustomer = { _, _ -> },

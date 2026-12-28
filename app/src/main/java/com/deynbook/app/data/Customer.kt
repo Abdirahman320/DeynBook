@@ -10,12 +10,6 @@ data class Customer(
     val name: String,
     val phone: String,
     val createdAt: Long,
-)
-
-/** Not a table: this is the result of the query in [CustomerDao]. */
-data class CustomerWithBalance(
-    val id: String,
-    val name: String,
-    val phone: String,
-    val balanceCents: Long,
+    /** The point at which new debt raises a warning. Zero means no limit. */
+    val creditLimitCents: Long = 0,
 )
