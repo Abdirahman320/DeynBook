@@ -21,6 +21,14 @@ class MoneyTest {
     }
 
     @Test
+    fun `signed amounts always show their direction`() {
+        assertEquals("+$40.00", Money.formatSigned(4_000))
+        assertEquals("-$25.00", Money.formatSigned(-2_500))
+        assertEquals("$0.00", Money.formatSigned(0))
+        assertEquals("+$1,250.50", Money.formatSigned(125_050))
+    }
+
+    @Test
     fun `shows cents as dollars`() {
         assertEquals("$0.00", Money.format(0))
         assertEquals("$0.05", Money.format(5))

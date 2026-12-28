@@ -20,6 +20,10 @@ object Money {
         return cents.takeIf { it > 0 }
     }
 
+    /** Like [format], but a positive amount keeps a plus sign: 4000 becomes "+$40.00". */
+    fun formatSigned(cents: Long): String =
+        if (cents > 0) "+" + format(cents) else format(cents)
+
     /** Turns 125050 into "$1,250.50". */
     fun format(cents: Long): String {
         val sign = if (cents < 0) "-" else ""
