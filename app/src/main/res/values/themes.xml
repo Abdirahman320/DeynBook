@@ -1,3 +1,6 @@
 <resources>
-    <style name="Theme.DeynBook" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.DeynBook" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Only the window behind Compose. Every other colour comes from the theme in Kotlin. -->
+        <item name="android:windowBackground">@color/paper</item>
+    </style>
 </resources>
