@@ -4,8 +4,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
-
-enum class EntryType { SALE, DEBT, PAYMENT }
+import com.deynbook.app.domain.EntryType
 
 /**
  * One line in the book: a cash sale, a debt or a payment.
