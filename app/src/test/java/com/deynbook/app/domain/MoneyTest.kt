@@ -21,6 +21,15 @@ class MoneyTest {
     }
 
     @Test
+    fun `an amount can be put back into the form it came from`() {
+        listOf(1L, 5L, 1_200L, 125_050L, 100_000_000L).forEach { cents ->
+            assertEquals(cents, Money.parseToCents(Money.toInputText(cents)))
+        }
+        assertEquals("12.50", Money.toInputText(1_250))
+        assertEquals("1250.50", Money.toInputText(125_050))
+    }
+
+    @Test
     fun `signed amounts always show their direction`() {
         assertEquals("+$40.00", Money.formatSigned(4_000))
         assertEquals("-$25.00", Money.formatSigned(-2_500))

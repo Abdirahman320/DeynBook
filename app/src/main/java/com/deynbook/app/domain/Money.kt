@@ -20,6 +20,12 @@ object Money {
         return cents.takeIf { it > 0 }
     }
 
+    /** The plain digits for a text field: 125050 becomes "1250.50", which parses back. */
+    fun toInputText(cents: Long): String {
+        val positive = kotlin.math.abs(cents)
+        return (positive / 100).toString() + "." + (positive % 100).toString().padStart(2, '0')
+    }
+
     /** Like [format], but a positive amount keeps a plus sign: 4000 becomes "+$40.00". */
     fun formatSigned(cents: Long): String =
         if (cents > 0) "+" + format(cents) else format(cents)
