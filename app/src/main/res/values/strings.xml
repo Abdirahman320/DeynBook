@@ -66,4 +66,11 @@
     <string name="undo">Undo</string>
     <string name="entry_saved">Entry saved</string>
     <string name="overdue_by">overdue</string>
+    <string name="reports_title">Reports</string>
+    <string name="period_today">Today</string>
+    <string name="period_7_days">7 days</string>
+    <string name="period_30_days">30 days</string>
+    <string name="period_this_month">This month</string>
+    <string name="top_debtors">Largest debts</string>
+    <string name="no_debtors">Nobody owes anything.</string>
 </resources>
