@@ -14,4 +14,24 @@
     <string name="owes">Owes</string>
     <string name="in_credit">In credit</string>
     <string name="settled">Settled</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_customers">Customers</string>
+    <string name="tab_reports">Reports</string>
+    <string name="back">Back</string>
+    <string name="home_title">DeynBook</string>
+    <string name="the_book">The book</string>
+    <string name="owed_to_you">Owed to you</string>
+    <string name="held_in_credit">Held in credit</string>
+    <string name="overdue">Overdue</string>
+    <string name="today">Today</string>
+    <string name="sales">Sales</string>
+    <string name="payments">Payments</string>
+    <string name="new_debt">New debt</string>
+    <string name="cash_in">Cash in</string>
+    <string name="recent">Recent</string>
+    <string name="cash_sale">Cash sale</string>
+    <string name="nothing_recorded_yet">Nothing recorded yet.</string>
+    <string name="people_count">%1$d people</string>
+    <string name="record_cash_sale">Record cash sale</string>
+    <string name="voided">void</string>
 </resources>
